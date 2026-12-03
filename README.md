@@ -41,9 +41,9 @@ modules: [
       shareLink: "https://elfchart.com/your-share-link",
       width: "800px",
       height: "600px",
+      opacity: 1,
       refreshInterval: 0,
-      hideThemeToggle: true,
-      hideSoundToggle: true,
+      hideControls: true,
       hideBanner: true,
       hideFooter: true,
       hideSnow: false
@@ -63,12 +63,12 @@ site, override them with selectors for the relevant controls.
 | `width` | `800px` | Webview width |
 | `height` | `600px` | Webview height |
 | `refreshInterval` | `0` | Reload interval in milliseconds; `0` leaves refreshing to ElfChart |
-| `hideThemeToggle` | `true` | Hide the light/dark mode toggle |
-| `hideSoundToggle` | `true` | Hide the sound toggle |
+| `opacity` | `1` | Webview opacity from `0` (transparent) to `1` (opaque) |
+| `hideControls` | `true` | Hide the sound and theme controls in `.app-topbar` |
 | `hideBanner` | `true` | Hide the chart banner |
 | `hideFooter` | `true` | Hide the footer |
 | `hideSnow` | `false` | Hide the snow effect |
-| `selectors` | See module defaults | CSS selectors used for each hide option |
+| `selectors` | See module defaults | CSS selectors used for each hide option (`.app-topbar`, `.command-strip`, and `footer` by default) |
 | `extraCSS` | `""` | Additional CSS to inject into the page |
 
 ## Local testing with Docker

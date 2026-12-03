@@ -8,19 +8,17 @@ Module.register("MMM-ElfChart", {
 		height: "600px",
 		// Reload interval in ms; 0 leaves refreshing to the Firebase app.
 		refreshInterval: 0,
-		hideThemeToggle: true,
-		hideSoundToggle: true,
+		hideControls: true,
 		hideBanner: true,
 		hideFooter: true,
 		hideSnow: false,
-		// Selectors are best guesses; override to match the live site.
 		selectors: {
-			themeToggle: "[aria-label*='theme' i], [aria-label*='dark' i], [class*='theme-toggle' i]",
-			soundToggle: "[aria-label*='sound' i], [aria-label*='mute' i], [class*='sound' i]",
-			banner: "header, [class*='banner' i]",
-			footer: "footer, [class*='footer' i]",
+			controls: ".app-topbar",
+			banner: ".command-strip",
+			footer: "footer",
 			snow: "[class*='snow' i], canvas[id*='snow' i]"
 		},
+		opacity: 1,
 		extraCSS: ""
 	},
 
@@ -29,8 +27,7 @@ Module.register("MMM-ElfChart", {
 		const c = this.config;
 		const rules = [];
 		const map = {
-			hideThemeToggle: "themeToggle",
-			hideSoundToggle: "soundToggle",
+			hideControls: "controls",
 			hideBanner: "banner",
 			hideFooter: "footer",
 			hideSnow: "snow"
@@ -55,6 +52,8 @@ Module.register("MMM-ElfChart", {
 		view.style.width = "100%";
 		view.style.height = "100%";
 		view.style.border = "none";
+		const opacity = Number(this.config.opacity);
+		view.style.opacity = Number.isFinite(opacity) ? Math.min(1, Math.max(0, opacity)) : 1;
 		const css = this.buildCSS();
 		view.addEventListener("dom-ready", () => view.insertCSS(css));
 		wrapper.appendChild(view);
