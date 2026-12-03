@@ -41,6 +41,7 @@ modules: [
       shareLink: "https://elfchart.com/your-share-link",
       width: "800px",
       height: "600px",
+      scale: 100,
       opacity: 1,
       refreshInterval: 0,
       hideControls: true,
@@ -62,6 +63,7 @@ site, override them with selectors for the relevant controls.
 | `shareLink` | `https://elfchart.com` | ElfChart viewer share link |
 | `width` | `800px` | Webview width |
 | `height` | `600px` | Webview height |
+| `scale` | `100` | Page zoom percentage; `100` is normal size, smaller values shrink the page within the webview |
 | `refreshInterval` | `0` | Reload interval in milliseconds; `0` leaves refreshing to ElfChart |
 | `opacity` | `1` | Webview opacity from `0` (transparent) to `1` (opaque) |
 | `hideControls` | `true` | Hide the sound and theme controls in `.app-topbar` |
@@ -96,3 +98,5 @@ the app. This test setup is for local development and does not add a production 
 - If an element remains visible or the wrong content is hidden, override the matching entry in
   `selectors`.
 - If the app does not load, confirm the mirror has internet access to `elfchart.com`.
+- If emojis appear as boxes on the host, install an emoji font such as Noto Color Emoji and restart
+  MagicMirror. The Docker test image includes Noto Color Emoji.

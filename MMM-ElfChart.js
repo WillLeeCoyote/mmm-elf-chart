@@ -18,6 +18,7 @@ Module.register("MMM-ElfChart", {
 			footer: "footer",
 			snow: "[class*='snow' i], canvas[id*='snow' i]"
 		},
+		scale: 100,
 		opacity: 1,
 		extraCSS: ""
 	},
@@ -54,8 +55,13 @@ Module.register("MMM-ElfChart", {
 		view.style.border = "none";
 		const opacity = Number(this.config.opacity);
 		view.style.opacity = Number.isFinite(opacity) ? Math.min(1, Math.max(0, opacity)) : 1;
+		const scale = Number(this.config.scale);
+		const zoomFactor = Number.isFinite(scale) ? Math.min(5, Math.max(0.1, scale / 100)) : 1;
 		const css = this.buildCSS();
-		view.addEventListener("dom-ready", () => view.insertCSS(css));
+		view.addEventListener("dom-ready", () => {
+			view.setZoomFactor(zoomFactor);
+			view.insertCSS(css);
+		});
 		wrapper.appendChild(view);
 
 		if (this.config.refreshInterval > 0) {

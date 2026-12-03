@@ -4,6 +4,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
     DISPLAY=:99
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
+    fonts-noto-color-emoji \
     git \
     libasound2 \
     libatk-bridge2.0-0 \
