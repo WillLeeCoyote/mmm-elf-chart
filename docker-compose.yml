@@ -1,0 +1,10 @@
+services:
+  mirror:
+    build: .
+    ports:
+      - "127.0.0.1:6080:6080"
+    environment:
+      ELFCHART_SHARE_LINK: ${ELFCHART_SHARE_LINK:-https://elfchart.com}
+    volumes:
+      - ./:/opt/MagicMirror/modules/MMM-ElfChart:ro
+      - ./docker/config.js:/opt/MagicMirror/config/config.js:ro
