@@ -63,7 +63,7 @@ site, override them with selectors for the relevant controls.
 | `shareLink` | `https://elfchart.com` | ElfChart viewer share link |
 | `width` | `800px` | Webview width |
 | `height` | `600px` | Webview height |
-| `scale` | `100` | Page zoom percentage; `100` is normal size, smaller values shrink the page within the webview |
+| `scale` | `100` | Page zoom percentage, clamped to `10–500`; `100` is normal size, smaller values shrink the page within the webview |
 | `refreshInterval` | `0` | Reload interval in milliseconds; `0` leaves refreshing to ElfChart |
 | `opacity` | `1` | Webview opacity from `0` (transparent) to `1` (opaque) |
 | `hideControls` | `true` | Hide the sound and theme controls in `.app-topbar` |
