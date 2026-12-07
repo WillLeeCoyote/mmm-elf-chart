@@ -5,6 +5,7 @@ A simple MagicMirror² module that displays an ElfChart share link in an Electro
 ## Highlights
 - Uses the viewer-specific link copied from ElfChart
 - Configurable view dimensions and optional refresh interval
+- Overrides the provided ElfChart `clamp()` layout and typography values at their maximum sizes
 - Optional hiding of the theme toggle, sound toggle, banner, footer, and snow effect
 - Uses Electron `insertCSS()` to leave only the chart visible
 
