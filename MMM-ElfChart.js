@@ -40,14 +40,37 @@ Module.register("MMM-ElfChart", {
 		}
 		rules.push("html, body { overflow: hidden !important; background: transparent !important; }");
 		rules.push(".elf-container { grid-template-columns: repeat(1, minmax(0, 1fr)) !important; }");
-		rules.push(".av-frame { width: 86px !important; height: 86px !important; }");
-		rules.push(".g-wrap { width: 200px !important; height: 100px !important; }");
-		rules.push(".holly { font-size: 1.3rem !important; }");
-		rules.push(".name { font-size: 2rem !important; }");
-		rules.push(".stat { font-size: 1.1rem !important; }");
-		rules.push(".streak-badge { font-size: 0.74rem !important; }");
-		rules.push(".letter-box, .elf-assign-box { padding: 10px !important; }");
-		rules.push(".ev-box { padding: 12px !important; }");
+		rules.push(`
+			#app-view { padding: 16px 20px 48px !important; }
+			.pill-btn { font-size: 0.85rem !important; }
+			.cmd-title { font-size: 2rem !important; }
+			.cmd-pill { font-size: 0.84rem !important; }
+			.dispatch-text { font-size: 1rem !important; }
+			.elf-container { gap: 20px !important; }
+			.elf-card {
+				border-radius: 22px !important;
+				padding: 20px 18px !important;
+				border-top-width: 8px !important;
+			}
+			.holly { font-size: 1.3rem !important; }
+			.av-frame { width: 92px !important; height: 92px !important; }
+			.av-letter { font-size: 3.6rem !important; }
+			.name { font-size: 2rem !important; }
+			.g-wrap { width: 200px !important; height: 100px !important; }
+			.g-score-readout { font-size: 0.9rem !important; }
+			.stat { font-size: 1.1rem !important; }
+			.streak-badge { font-size: 0.74rem !important; }
+			.letter-box { padding: 10px !important; }
+			.letter-sub { font-size: 0.68rem !important; }
+			.letter-stat { font-size: 0.92rem !important; }
+			.postal-stamp { font-size: 0.7rem !important; }
+			.elf-assign-box { padding: 10px !important; }
+			.elf-label { font-size: 0.7rem !important; }
+			.elf-badge { font-size: 0.82rem !important; }
+			.ev-box { padding: 12px !important; }
+			.ev-head { font-size: 0.74rem !important; }
+			.ev-bubble { padding: 9px !important; font-size: 0.86rem !important; }
+		`);
 		if (c.extraCSS) rules.push(c.extraCSS);
 		return rules.join("\n");
 	},
