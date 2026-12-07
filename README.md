@@ -4,7 +4,8 @@ A simple MagicMirror² module that displays an ElfChart share link in an Electro
 
 ## Highlights
 - Uses the viewer-specific link copied from ElfChart
-- Configurable view dimensions and optional refresh interval
+- Displays one selected ElfChart card, fitted to the configured view dimensions
+- Defaults to dark mode and supports an optional refresh interval
 - Optional hiding of the theme toggle, sound toggle, banner, footer, and snow effect
 - Uses Electron `insertCSS()` to leave only the chart visible
 
@@ -41,7 +42,8 @@ modules: [
       shareLink: "https://elfchart.com/your-share-link",
       width: "800px",
       height: "600px",
-      scale: 100,
+      cardIndex: 0,
+      darkMode: true,
       opacity: 1,
       refreshInterval: 0,
       hideControls: true,
@@ -63,7 +65,8 @@ site, override them with selectors for the relevant controls.
 | `shareLink` | `https://elfchart.com` | ElfChart viewer share link |
 | `width` | `800px` | Webview width |
 | `height` | `600px` | Webview height |
-| `scale` | `100` | Page zoom percentage, clamped to `10–500`; `100` is normal size, smaller values shrink the page within the webview |
+| `cardIndex` | `0` | Zero-based index of the `.elf-card` to display |
+| `darkMode` | `true` | Apply ElfChart's dark theme |
 | `refreshInterval` | `0` | Reload interval in milliseconds; `0` leaves refreshing to ElfChart |
 | `opacity` | `1` | Webview opacity from `0` (transparent) to `1` (opaque) |
 | `hideControls` | `true` | Hide the sound and theme controls in `.app-topbar` |
